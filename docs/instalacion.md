@@ -11,6 +11,8 @@ Use a regular user account on CachyOS. Never rename the machine account or home 
 
 The entry point runs package selection, service setup, configuration copying, keyd setup, SDDM setup and power setup. Package and system operations request privileges through their installers. A failed step stops later steps. Review package catalogs in `packages/` before using the complete installer. Validation and preview use the dependencies already installed.
 
+In an interactive terminal, both commands ask whether to apply each configuration separately: `hyprland`, `quickshell`, `monitor`, `fish`, GTK, Kitty, Qt and XDG portal. Answer `n` to leave that configuration untouched; only selected configurations are passed to the configuration manager. If none are selected, no user configuration is copied. Non-interactive runs keep the previous behavior and apply all available configurations.
+
 Both modes install the required `keyd` package, migrate the [numeric keypad profile](hyprland.md#numeric-keypad) and enable `keyd.service`. Replacing an existing default profile creates a separate system backup under `/etc/keyd/`.
 
 Prerequisites include Bash, systemd, the CachyOS repositories, Hyprland/Wayland, Quickshell, PipeWire and its PulseAudio compatibility service, and the existing tools used by enabled controls. Optional external actions remain hidden until configured. Graphical charge authentication uses Astral Polkit, which starts with the shell. Run only one authentication agent per session.

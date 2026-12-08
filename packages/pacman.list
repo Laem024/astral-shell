@@ -12,11 +12,11 @@ Desktop | required | quickshell | ttf-jetbrains-mono-nerd,jq,networkmanager,blue
 Package management | required | @aur-helper@ # AUR helper chosen at installation time.
 
 # Category: Terminal
-Terminal | required | fish # Interactive shell for the supplied configuration.
-Terminal | required | cachyos-fish-config | fish # CachyOS Fish configuration and prompt dependencies.
+Terminal | recommended | fish # Interactive shell for the supplied configuration.
+Terminal | recommended | cachyos-fish-config | fish # CachyOS Fish configuration and prompt dependencies.
 Terminal | recommended | kitty # Terminal emulator.
 Terminal | recommended | fastfetch # PC information in the interactive Fish welcome.
-Terminal | required | btop # System resource dashboard for the Ctrl+Shift+Esc monitor workspace.
+Terminal | recommended | btop # System resource dashboard for the Ctrl+Shift+Esc monitor workspace.
 
 # Category: Productivity
 Productivity | recommended | qalculate-gtk # Scientific and everyday graphical calculator.
@@ -56,7 +56,7 @@ Multimedia | recommended | loupe # Simple image viewer.
 Multimedia | recommended | vlc # Multimedia player.
 
 # Category: Utilities
-Utilities | required | wl-clipboard # Clipboard history capture and replay for the astral-clipboard module.
+Utilities | recommended | wl-clipboard # Clipboard history capture and replay for the astral-clipboard module.
 Utilities | optional | keepassxc # Manage passwords in a local encrypted database.
 Utilities | recommended | gnome-disk-utility # Inspect disks, partitions and filesystem health.
 Utilities | optional | grim # Take Wayland screenshots from the terminal.

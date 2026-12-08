@@ -36,22 +36,38 @@ fi
 bash "$PROJECT_ROOT/scripts/install-packages.sh" "$PROJECT_ROOT" "$mode"
 bash "$PROJECT_ROOT/scripts/enable-services.sh"
 
-# Configuration backups are optional. Non-interactive runs keep the default
-# (backup enabled) so scripts and tests never wait for input.
-declare -a config_options=()
+config_applications=(hyprland quickshell monitor fish gtk-3.0 gtk-4.0 kitty qt5ct qt6ct xdg-desktop-portal xfce4)
+declare -a selected_configurations=() config_options=()
 if [[ -t 0 && -t 1 ]]; then
-  read -r -p 'Back up existing configurations before applying? [Y/n]: ' backup_answer || backup_answer=Y
-  case $backup_answer in
-    n|N|no|No|NO)
-      config_options=(--no-backup)
-      printf 'Proceeding without a configuration backup; matching project files will be overwritten.\n'
-      ;;
-  esac
-fi
-if ((${#config_options[@]})); then
-  bash "$PROJECT_ROOT/scripts/manage-configs.sh" apply all "${config_options[@]}"
+  printf '\nSelect the configurations to install or update. Choose no to leave an existing configuration untouched.\n'
+  for application in "${config_applications[@]}"; do
+    read -r -p "Install/update $application configuration? [Y/n]: " selection || selection=Y
+    case $selection in
+      n|N|no|No|NO) printf 'Skipped %s configuration.\n' "$application" ;;
+      *) selected_configurations+=("$application") ;;
+    esac
+  done
 else
-  bash "$PROJECT_ROOT/scripts/manage-configs.sh" apply all
+  selected_configurations=("${config_applications[@]}")
+fi
+
+if ((${#selected_configurations[@]})); then
+  # Configuration backups are optional. Non-interactive runs keep the default
+  # (backup enabled) so scripts and tests never wait for input.
+  if [[ -t 0 && -t 1 ]]; then
+    read -r -p 'Back up selected existing configurations before applying? [Y/n]: ' backup_answer || backup_answer=Y
+    case $backup_answer in
+      n|N|no|No|NO)
+        config_options=(--no-backup)
+        printf 'Proceeding without a configuration backup; matching project files will be overwritten.\n'
+        ;;
+    esac
+  fi
+  for application in "${selected_configurations[@]}"; do
+    bash "$PROJECT_ROOT/scripts/manage-configs.sh" apply "$application" "${config_options[@]}"
+  done
+else
+  printf 'No configurations selected; existing configuration files were left untouched.\n'
 fi
 bash "$PROJECT_ROOT/scripts/install-keyd.sh"
 bash "$PROJECT_ROOT/scripts/install-sddm.sh" "$mode"

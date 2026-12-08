@@ -10,7 +10,7 @@ cp install.sh "$runtime/project/install.sh"
 cp scripts/cleanup-install.sh "$runtime/project/scripts/cleanup-install.sh"
 export XDG_CACHE_HOME=$runtime/cache
 export ASTRAL_INSTALL_TEST=$runtime
-for module in install-packages enable-services manage-configs install-sddm install-power; do
+for module in install-packages enable-services manage-configs install-keyd install-sddm install-power; do
   cat > "$runtime/project/scripts/$module.sh" <<'MOCK'
 #!/usr/bin/env bash
 printf '%s %s\n' "${0##*/}" "$*" >> "$ASTRAL_INSTALL_TEST/events"
@@ -36,9 +36,32 @@ export PATH="$runtime/bin:$PATH"
 for mode in install update; do
   : > "$runtime/events"
   bash "$runtime/project/install.sh" "$mode"
-  [[ $(cat "$runtime/events") == "install-packages.sh $runtime/project $mode"$'\nenable-services.sh \nmanage-configs.sh apply all\n'"install-sddm.sh $mode"$'\n'"install-power.sh $mode" ]]
+  expected="install-packages.sh $runtime/project $mode"$'\nenable-services.sh '
+  for application in hyprland quickshell monitor fish gtk-3.0 gtk-4.0 kitty qt5ct qt6ct xdg-desktop-portal xfce4; do
+    expected+=$'\n'"manage-configs.sh apply $application"
+  done
+  expected+=$'\n'"install-keyd.sh "$'\n'"install-sddm.sh $mode"$'\n'"install-power.sh $mode"
+  [[ $(cat "$runtime/events") == "$expected" ]]
   [[ ! -e $(cat "$runtime/last-run") ]]
 done
+
+# Interactive update can omit existing configs without invoking their appliers.
+export ASTRAL_TEST_INSTALLER=$runtime/project/install.sh
+printf '%s\n' n n '' '' '' '' '' '' '' '' '' '' > "$runtime/answers"
+: > "$runtime/events"
+script -qefc 'bash "$ASTRAL_TEST_INSTALLER" update' /dev/null \
+  < "$runtime/answers" > "$runtime/interactive.log"
+expected=''
+for application in monitor fish gtk-3.0 gtk-4.0 kitty qt5ct qt6ct xdg-desktop-portal xfce4; do
+  expected+="${expected:+$'\n'}manage-configs.sh apply $application"
+done
+actual=$(grep '^manage-configs.sh ' "$runtime/events")
+[[ $actual == "$expected" ]]
+! grep -q '^manage-configs.sh apply hyprland$' "$runtime/events"
+! grep -q '^manage-configs.sh apply quickshell$' "$runtime/events"
+grep -q 'Skipped hyprland configuration.' "$runtime/interactive.log"
+grep -q 'Skipped quickshell configuration.' "$runtime/interactive.log"
+
 : > "$runtime/events"
 result=0
 ASTRAL_FAIL_CONFIG=true bash "$runtime/project/install.sh" update || result=$?

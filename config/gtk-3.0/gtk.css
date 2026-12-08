@@ -1,0 +1,137 @@
+/* Catppuccin Mocha - Thunar */
+
+@define-color base      #1e1e2e;
+@define-color mantle    #181825;
+@define-color crust     #11111b;
+@define-color surface   #313244;
+@define-color overlay   #45475a;
+@define-color text      #cdd6f4;
+@define-color subtext   #a6adc8;
+@define-color accent    #cba6f7;
+
+/* Ventana principal */
+.thunar {
+    background-color: @base;
+    color: @text;
+}
+
+/* Sidebar */
+.thunar .sidebar,
+.thunar .sidebar treeview {
+    background-color: @mantle;
+    color: @subtext;
+    border: none;
+    box-shadow: none;
+}
+
+/* Espaciado del sidebar */
+.thunar .sidebar treeview {
+    -GtkTreeView-vertical-separator: 6;
+    -GtkTreeView-horizontal-separator: 8;
+    padding: 8px;
+}
+
+/* Hover */
+.thunar .sidebar treeview:hover {
+    background-color: alpha(@overlay, 0.35);
+    color: @text;
+}
+
+/* Elemento seleccionado */
+.thunar .sidebar treeview:selected {
+    background-color: @surface;
+    color: @accent;
+    border-radius: 8px;
+    border: none;
+}
+
+/* Separador vertical */
+.thunar paned > separator {
+    background-color: @surface;
+    min-width: 1px;
+    border: none;
+}
+
+/* Barra superior */
+.thunar toolbar {
+    background-color: @mantle;
+    border: none;
+    padding: 6px;
+    box-shadow: none;
+}
+
+/* Botones */
+.thunar toolbar button {
+    background: transparent;
+    color: @subtext;
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+    padding: 6px;
+}
+
+.thunar toolbar button:hover {
+    background-color: @surface;
+    color: @text;
+}
+
+.thunar toolbar button:checked {
+    background-color: @surface;
+    color: @accent;
+}
+
+/* Área de archivos */
+.thunar standard-view,
+.thunar iconview,
+.thunar .view {
+    background-color: @base;
+    color: @text;
+}
+
+/* Archivos seleccionados */
+.thunar iconview:selected,
+.thunar .view:selected {
+    background-color: @surface;
+    color: @accent;
+    border-radius: 8px;
+}
+
+/* Campos de texto */
+.thunar entry {
+    background-color: @crust;
+    color: @text;
+    border: 1px solid @surface;
+    border-radius: 8px;
+    box-shadow: none;
+    padding: 6px;
+}
+
+.thunar entry:focus {
+    border-color: @accent;
+}
+
+/* Barra de estado */
+.thunar statusbar {
+    background-color: @mantle;
+    color: @subtext;
+    border: none;
+    padding: 4px;
+}
+
+/* Scrollbar */
+.thunar scrollbar {
+    background: transparent;
+    border: none;
+}
+
+.thunar scrollbar slider {
+    background-color: @overlay;
+    border: none;
+    border-radius: 10px;
+    min-width: 5px;
+    min-height: 5px;
+}
+
+.thunar scrollbar slider:hover {
+    background-color: @subtext;
+}
